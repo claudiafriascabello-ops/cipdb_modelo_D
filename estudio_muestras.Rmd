@@ -1,0 +1,42 @@
+---
+title: "estudio_muestras.Rmd"
+author: "Claudia Frías Cabello"
+date: "`r Sys.Date()`"
+output: 
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r librerias, echo=FALSE, include=FALSE}
+library(dplyr)
+library(ggplot2)
+
+```
+
+
+
+Análisis sobre dataset externo cargado desde CSV.
+
+```{r read, echo=FALSE}
+
+datos <- read.csv("muestras.csv")
+
+knitr::kable(head(datos, 6), align = "c", caption = "Primeros datos")
+
+```
+
+
+```{r grafico, echo=FALSE}
+
+datos |> 
+  ggplot(aes(x = group, y = weight, fill = group))+
+  geom_bar(stat = "identity", show.legend = F)+
+  labs(title = "Peso según grupo")
+
+
+```
+
